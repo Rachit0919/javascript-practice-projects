@@ -1,0 +1,30 @@
+#firstdiv{
+    color: red;
+    background-color: yellow;
+}
+#seconddiv{
+    background-color: hotpink;
+}
+.second{
+    background: aqua;
+}
+
+/* #firstdiv {
+    color: red;
+    background-color: yellow;
+}
+#seconddiv {
+    background-color: hotpink;
+}
+.second {
+    background-color: aqua;
+}
+.red {
+    color: red;
+}
+.bg-yellow {
+    background-color: yellow;
+}
+.yellow {
+    background-color: yellow;
+} */

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media</title>
+</head>
+<body>
+
+    <!-- Below line will just upload video on the web page without controls -->
+    <video src="demovideo.mp4" height="255" ></video>  
+
+    <!-- Below line will not only just upload the video on the web page but also add controls like - play, pause and etc.  -->
+    <video src="demovideo.mp4" controls height="255"></video>
+
+    <!-- Below line will add video and its controls and also the video will be muted by default and we can unmute it in 
+     the web page -->
+    <video src="demovideo.mp4" controls muted height="255"></video>
+
+    <!-- the video wil get  thumbnail added to it -->
+     <video src="demovideo.mp4" controls muted height="255"poster="thumnailForHtml.jpg"></video>
+
+    <!-- the video will be autmotically played when we enter in the web page -->
+     <video src="demovideo.mp4" controls muted height="255"  autoplay></video>
+
+     <!-- the video will be looped -->
+      <video src="demovideo.mp4" controls muted height="255" loop autoplay></video>
+
+
+
+
+    
+    <!-- this is how we can add a audio in a web page but the audio will not be showed  -->
+      <audio src="sachin.mp3"></audio>
+
+     <!-- we have to add control, so that the audio will be showed -->
+      <audio src="sachin.mp3" controls></audio>
+      
+    <!-- the audio will be muted by default, automatically played and will continously played just like video attributes -->
+      <audio src="sachin.mp3" controls muted autoplay loop ></audio>
+
+    <!-- the preoload = none is by default, it means it will niether already load the audio nor its metadata-->
+      <audio src="sachin.mp3" controls muted autoplay loop preload="none"></audio>
+
+    <!-- the preoload = metadata, it means it will  already load  metadata-->
+      <audio src="sachin.mp3" controls muted autoplay loop preload="mettadat"></audio>
+
+    <!-- the preoload = auto , it means it will  already load the audio -->
+      <audio src="sachin.mp3" controls muted autoplay loop preload="auto"></audio>
+
+
+
+
+      
+
+
+
+
+
+    </body>
+</html>

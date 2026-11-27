@@ -1,0 +1,74 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.hero h1 {
+    margin-top: 10%;
+    margin-bottom: 1%;
+    font-size:  3.5vw;
+    font-weight: onset;
+    text-align: center;
+    color: #fff;
+
+    font-family: Netflix Sans, Helvetica Neue, Segoe UI, Roboto, Ubuntu, sans-serif;
+
+
+
+}
+
+.profiles {
+    margin-top: 5em;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.image-link img {
+    /* display: block; */
+    margin-top: .5em;
+    margin: 1.2em;
+    border-radius: .3em;
+
+}
+
+.profiles .image-link {
+    text-decoration: none;
+}
+
+.profiles .image-link p {
+    text-align: center;
+    color: grey;
+    text-decoration: none;
+    font-family: Netflix Sans, Helvetica Neue, Segoe UI, Roboto, Ubuntu, sans-serif;
+    font-size: 1.5em;
+}
+
+body {
+    background: rgb(21, 20, 20);
+}
+
+.manage-profiles {
+
+    text-align: center;
+    margin: 5em 52em;
+    border: 1.5px solid grey;
+    padding: .5em 0em;
+}
+
+.manage-profiles a {
+    color: grey;
+    text-decoration: none;
+    font-size: 28px;
+}
+
+.profiles .image-link:hover  {
+    border: .2em solid white;
+    
+        color: white
+    
+}
+
+.profiles .image-link :hover{
+    color: white;
+}

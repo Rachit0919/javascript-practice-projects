@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Display properties</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        .box{
+            border: 2px solid red;
+             /*This property converts block elements into
+            inline elements*/
+            /* display: inline; */
+            padding: 24px; /*You'll see that there will be no space added
+            above, this is noramlly doesn't happen but when we use 
+            dispaly:inline property it will happen,and can not set its width.
+            Same will happen
+            to margine also, still let's see*/            
+            margin: 44px;
+            /*How to solve the above problem of using display:inline
+            property in padding and margine is to use 
+            display:inline-block;*/
+            display: inline-block ;
+
+        }
+
+        .box1{
+            /*It will hide the box, content and its space 
+            also */
+            /* display:none; */
+            /* visibility: hidden;  It will hide the box,its content
+            but its space will be reserved or shown */
+        }
+    </style>
+</head>
+<body>
+    <div class="box box1">
+        I am a box
+    </div>
+
+    <div class="box">Also a big and nice box</div>
+    <span>I'm a good</span>
+    <span>boy</span>
+    
+</body>
+</html>

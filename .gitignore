@@ -1,0 +1,12 @@
+.env*
+node_modules/
+.dist/
+dist/
+.vercel/
+.obsidian/
+*.mp3
+*.mp4
+tempCodeRunnerFile.*
+/HabitWeb/
+/deployed blog-app/
+/Daily Time tracker chatgpt enhanced/

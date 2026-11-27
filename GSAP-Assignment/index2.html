@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>GSAP Images Animation</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        height: 100%;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      .container {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+
+      /* Base for all images */
+      .image, .bg-image {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        border: 0;
+        max-width: none;
+      }
+
+      /* the framed "third instance" */
+      .third-instance {
+        inset: 25px;
+        width: calc(100% - 50px);
+        height: calc(100% - 50px);
+        box-sizing: border-box;
+        border: 2px solid #fff;
+        z-index: 50;
+        will-change: opacity, filter;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Background -->
+      <img src="/bg_image.jpg" class="bg-image" id="bg" />
+
+      <!-- Image 1 -->
+      <img src="/image1.jpg" class="image img1" />
+      <img src="/image1.jpg" class="image img1" />
+      <img src="/image1.jpg" class="image img1 third-instance" />
+
+      <!-- Image 2 -->
+      <img src="/image2.jpg" class="image img2" />
+      <img src="/image2.jpg" class="image img2" />
+      <img src="/image2.jpg" class="image img2 third-instance" />
+
+      <!-- Image 3 -->
+      <img src="/image3.jpg" class="image img3" />
+      <img src="/image3.jpg" class="image img3" />
+      <img src="/image3.jpg" class="image img3 third-instance" />
+
+      <!-- Final Logo -->
+      <img src="rj-high-resolution-logo-transparent.png" id="finalImage" class="image third-instance" " />
+    </div>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script>
+      window.onload = () => {
+        const images = document.querySelectorAll(".image");
+        const finalImg = document.getElementById("finalImage");
+
+        // Split images into groups of 3
+        const groups = [];
+        for (let i = 0; i < images.length; i += 3) {
+          groups.push([images[i], images[i + 1], images[i + 2]]);
+        }
+
+        const master = gsap.timeline({
+          repeat: -1,
+          defaults: { ease: "power2.out" },
+        });
+
+        const STAGGER = 0.6;
+        const APPEAR = 2;
+        const GROUP_GAP = 2.0;
+
+        groups.forEach((group, idx) => {
+          const tl = gsap.timeline();
+
+          group.forEach((img, i) => {
+            // Special case: last group, third instance (image3)
+            if (idx === 2 && i === 2) {
+              tl.fromTo(
+                img,
+                { scale: 0.2, opacity: 0, filter: "blur(8px)" },
+                { scale: 1, opacity: 1, filter: "blur(0px) brightness(1)", duration: APPEAR },
+                i * STAGGER - 1 // 1s earlier
+              );
+              // Hold for 1.5s, then fade out 0.5s
+              tl.to(img, { opacity: 1, duration: 1.5 }, ">");
+              tl.to(img, { opacity: 0, duration: 0.5, ease: "power2.inOut" }, ">");
+            } else {
+              // Normal animation for all other images
+              tl.fromTo(
+                img,
+                { scale: 0.2, opacity: 0, filter: "blur(8px)" },
+                {
+                  scale: 1,
+                  opacity: i === 2 ? 1 : i === 0 ? 0.6 : 0.75,
+                  filter:
+                    i === 2
+                      ? "blur(0px) brightness(1)"
+                      : i === 0
+                      ? "blur(5px) brightness(0.75)"
+                      : "blur(3px) brightness(0.85)",
+                  duration: APPEAR,
+                },
+                i * STAGGER
+              );
+            }
+          });
+
+          // Cross-fade with previous group
+          const prevGroup = groups[(idx - 1 + groups.length) % groups.length];
+          const fadeDur = STAGGER + APPEAR;
+          tl.set(group, { zIndex: 2 }, 0);
+          tl.set(prevGroup, { zIndex: 1 }, 0);
+          tl.to(prevGroup[2], { opacity: 0, duration: fadeDur, ease: "power2.inOut" }, 0);
+
+          master.add(tl, idx === 0 ? 0 : `+=${GROUP_GAP}`);
+        });
+
+        // Animate final logo after last group
+        master.to(finalImg, {
+          duration: 1.5,
+          opacity: 1,
+          x: () => window.innerWidth / 2 - finalImg.getBoundingClientRect().width / 2 - finalImg.getBoundingClientRect().left,
+          y: () => window.innerHeight / 2 - finalImg.getBoundingClientRect().height / 2 - finalImg.getBoundingClientRect().top,
+          ease: "power2.inOut",
+          onComplete: () => {
+            // Fade everything to black
+            gsap.to(".container", { backgroundColor: "#000", duration: 1 });
+            gsap.to([...images, finalImg], { opacity: 0, duration: 1 });
+          }
+        }, `+=${GROUP_GAP}`);
+      };
+    </script>
+  </body>
+</html>

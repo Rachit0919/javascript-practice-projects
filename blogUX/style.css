@@ -1,0 +1,180 @@
+/* Nav Bar */
+
+position: absolute;
+width: 1440px;
+height: 66px;
+left: 0px;
+top: 0px;
+
+background: rgba(239, 239, 239, 0.8);
+backdrop-filter: blur(15px);
+/* Note: backdrop-filter has minimal browser support */
+
+
+/* Nav bar */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 0px;
+gap: 28px;
+
+position: absolute;
+width: 303px;
+height: 25px;
+left: 991px;
+top: 24px;
+
+
+
+/* Group 2 */
+
+width: 37px;
+height: 25px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Home */
+
+position: absolute;
+width: 37px;
+height: 16px;
+left: 0px;
+top: 0px;
+
+font-family: 'Inter';
+font-style: normal;
+font-weight: 600;
+font-size: 13px;
+line-height: 16px;
+/* identical to box height */
+display: flex;
+align-items: center;
+text-align: center;
+
+color: #3652E1;
+
+
+
+/* Ellipse 4 */
+
+position: absolute;
+width: 8px;
+height: 8px;
+left: 14px;
+top: 17px;
+
+background: #3652E1;
+
+
+/* Articles */
+
+width: 48px;
+height: 16px;
+
+font-family: 'Inter';
+font-style: normal;
+font-weight: 500;
+font-size: 13px;
+line-height: 16px;
+/* identical to box height */
+display: flex;
+align-items: center;
+text-align: center;
+
+color: #1C1C1C;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* About */
+
+width: 38px;
+height: 16px;
+
+font-family: 'Inter';
+font-style: normal;
+font-weight: 500;
+font-size: 13px;
+line-height: 16px;
+/* identical to box height */
+display: flex;
+align-items: center;
+text-align: center;
+
+color: #1C1C1C;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* Contact */
+
+width: 50px;
+height: 16px;
+
+font-family: 'Inter';
+font-style: normal;
+font-weight: 500;
+font-size: 13px;
+line-height: 16px;
+/* identical to box height */
+display: flex;
+align-items: center;
+text-align: center;
+
+color: #1C1C1C;
+
+
+/* Inside auto layout */
+flex: none;
+order: 3;
+flex-grow: 0;
+
+
+/* Vector */
+
+width: 18px;
+height: 18px;
+
+border: 2px solid #1C1C1C;
+
+/* Inside auto layout */
+flex: none;
+order: 4;
+flex-grow: 0;
+
+
+/* RISEBLOG */
+
+position: absolute;
+width: 113px;
+height: 29px;
+left: 146px;
+top: 18px;
+
+font-family: 'Inter';
+font-style: normal;
+font-weight: 700;
+font-size: 24px;
+line-height: 29px;
+/* identical to box height */
+display: flex;
+align-items: center;
+text-align: center;
+letter-spacing: -0.03em;
+
+color: #1C1C1C;

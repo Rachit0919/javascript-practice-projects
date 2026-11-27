@@ -1,0 +1,12 @@
+
+<!-- if we just do this without namespace declaration then only the alt written inside img src tag will show on the webpage -->
+<svg height="100" width="100">
+    <circle cx="50" cy="50" r="40" stroke="black" stroke-width="3" fill="red" />
+</svg>
+
+<!-- if we want our svg to show in the webpage then we have to add namespace declaration inside the svg tag as a attribute.
+Add this xmlns="http://www.w3.org/2000/svg" -->
+
+<svg xmlns="http://www.w3.org/2000/svg" height="100" width="100">
+    <circle cx="50" cy="50" r="40" stroke="black" stroke-width="3" fill="red" />
+</svg>

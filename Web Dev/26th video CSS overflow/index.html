@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overflow</title>
+    <style>
+        div{
+            width: 150px;
+            height: 80px;
+            /* overflow: auto; /*If our text's size is bigger than the assigned height and width */
+            /* then this will add scrollbars*/ 
+
+            /* And we can individually access horizontal(x) and verticall overflow or scrollbar; */
+            overflow-x:hidden;
+            overflow-y: auto;
+            /* We can write overflow-x:hidden;
+            overflow-y: auto; in single line, see below */
+            overflow: hidden auto; /*The first value will be of x and the other will be of y. */
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Vero, ea? Non unde eaque perferendis harum odio, illum
+        architecto optio totam hic atque nihil voluptates sint vitae sed dolor? Pariatur a corporis eaque reiciendis
+        asperiores minus rem est quia? Vitae similique nisi, ipsum illo deserunt voluptatem.
+    </div>
+
+</body>
+
+</html>

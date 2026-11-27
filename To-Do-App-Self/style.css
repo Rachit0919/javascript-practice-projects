@@ -1,0 +1,121 @@
+.outer-margin{
+    border: 5px solid #abcea1;
+    border-radius: 6px;
+    width: 25%;
+}
+
+.heading{
+    margin: 30px;
+}
+
+.add-task{
+    /* margin: 30px; */
+    display: flex;
+    
+}
+
+.add-task svg{
+    width: 22px;
+    background-color: #abcea1;
+    
+    
+}
+.input-container{
+    position: relative;
+    width: 267px;
+    height: 42px;
+}
+
+.plus-icon{
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    width: 19px;
+    height: 19px;
+    cursor: pointer;
+    padding: 3.5px 1.5px;
+    stroke: none;
+    border-radius: 3.5px;
+    
+}
+
+.saved-tasks-heading{
+    margin: 3px 1px;
+}
+
+.input-element{
+    width: 8px 55px;
+    background-color: #e2eede;
+
+    border: none;
+    width:250px;
+    height: 40px;
+    padding-left: 15px;
+    /* padding-right: 15px; */
+    border-radius: 6px;
+    
+    
+    /* padding: 8px 55px; */
+}
+.saved-tasks-heading{
+    display: flex;
+    justify-content: center;
+}
+.same-padding{
+    margin: auto 30px;
+}
+
+.saved-tasks{
+    background-color: #e2eede;
+    border: 2px solid #abcea1;
+    border-radius: 6px;
+    margin-bottom: 50px;
+    width: 265px;
+    height: 130px;
+    display: flex;
+    position: relative;
+    
+}
+
+.saved-tasks .heading, .date,.activity{
+    padding-left: 8px;
+
+    padding: 4.5px;
+
+}
+.saved-tasks .options{
+    position: absolute;
+    bottom: 0;
+    right: 35%;
+    cursor: pointer;
+    
+    
+    
+}
+.editables{
+    
+    width: 19px;
+    height: 19px;
+    margin: 0 10px;
+}
+
+.saved-tasks .heading{
+    margin: 0px;
+    margin-top: 5px;
+    margin-left: 2px;
+}
+
+.dustbin{
+    width: 16px;
+    height: 16px;
+    
+    padding:1px;
+}
+
+.inputs{
+    margin-top: 1px;
+    margin-left: 2px;
+    
+}
+

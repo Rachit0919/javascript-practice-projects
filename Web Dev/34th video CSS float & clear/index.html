@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Float & Clear</title>
+    <style>
+        img{
+            float: left;
+        }
+        .cards{
+            border: 2px solid black;
+            display: flow-root;   /*this will help in alligning border with image*/
+        }
+        .cards{
+            border: 2px solid red;
+        }
+        .card:nth-child(3){
+            background-color: aqua;
+            clear: both; /* It will not allow any image or element to float either left or right side.
+            We can use left or right individually acc. to our needs */
+        }
+    </style>
+</head>
+<body>
+    <div class="cards">
+        <img src="https://imgs.search.brave.com/NwkE9d7z_Di_ki_zPmGd6-ymgpnAaJN8PH0-KzyWLFI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvNTA5/NjM2NTkwL3Bob3Rv/L21pc3R5LXN1bW1l/ci1tb3VudGFpbi1o/aWxscy1sYW5kc2Nh/cGUuanBnP3M9NjEy/eDYxMiZ3PTAmaz0y/MCZjPXlKb3Y0aGZf/MWprWmNCV2o0Wm1Y/R1BTOHRrazI3dmgw/ZE0zdXN4T3N3bmc9" alt="" width="230">
+        <div class="card">
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio, porro quae! Dolor aperiam quaerat qui porro veritatis. Inventore ratione iste nemo rem dolorem?</p>
+        </div>
+        <div class="card">
+            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Sequi commodi, consequuntur facere dolorum libero architecto quidem tempora asperiores quas nobis neque deleniti? Ab magnam nam placeat debitis voluptate minima totam unde tempore labore amet sunt culpa aperiam perspiciatis tenetur, illum ex. Officia aut illo quas culpa delectus error perferendis animi omnis quia, provident accusamus reprehenderit porro atque distinctio cumque ab? Natus cumque illo omnis amet voluptates officia, veritatis temporibus at iste, consequuntur quam, sed eveniet ut tempora reprehenderit qui accusantium. Asperiores voluptatum illum necessitatibus numquam libero aliquam hic culpa. Eos omnis voluptates alias ullam ipsum perferendis, error nam cumque dignissimos magnam expedita fugit quam, pariatur dolorem? Explicabo, soluta similique iste tenetur quas nesciunt dolor, praesentium possimus vel corporis consectetur expedita facere dolores quis aut velit? Incidunt labore necessitatibus optio aut quam officiis dolores at, delectus suscipit iste laudantium accusamus aperiam corrupti iure, facere, atque assumenda corporis in eius asperiores fugiat. Eius obcaecati et, quis voluptatum fugit amet sed. Doloremque, accusantium laborum! Repudiandae pariatur dolorem commodi laudantium laboriosam optio obcaecati quas iste. Hic blanditiis nisi ea consequatur cum, eligendi quis unde eius facilis at assumenda minima exercitationem aspernatur culpa veritatis impedit vitae deserunt autem quia voluptates placeat non? Dignissimos perferendis assumenda obcaecati consequatur, tenetur quod, necessitatibus molestiae accusamus nobis placeat fugit quis sunt mollitia, unde provident nisi minus vel ex quo est. Dignissimos, natus facere neque doloribus porro excepturi soluta perspiciatis illo recusandae possimus dolore eum ratione dolorem voluptatibus dicta voluptas placeat, quos unde reprehenderit dolores reiciendis adipisci expedita. Odit voluptas delectus ipsa inventore rerum, architecto distinctio tempore maxime minima officia iusto culpa mollitia tempora minus neque nulla natus, dolores optio nostrum expedita quas nam facilis nisi. Sunt non iusto maxime voluptatem tempore impedit? Doloremque alias, veniam distinctio quod explicabo labore amet architecto ipsam quas maiores. Modi repellat architecto eligendi officiis aliquid eaque expedita mollitia nemo, provident voluptatum consectetur neque dolor, eius facere suscipit amet reprehenderit obcaecati quam dicta excepturi voluptatibus beatae? Sint nobis in repellendus officia quod! Quis nisi quibusdam minus nihil, doloribus repellat commodi ducimus dicta rerum molestias soluta, saepe asperiores, temporibus perspiciatis cupiditate.
+        </div>
+        <div class="card">Card3</div>
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GSAP Images Animation</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+    .container { position: relative; width: 100%; height: 100%; }
+    .bg-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(0.2); filter: blur(8px); }
+    .third-instance { inset: 25px; width: calc(100% - 50px); height: calc(100% - 50px); border: 2px solid white; box-sizing: border-box; }
+    #logo { position: absolute; width: 200px; bottom: 20px; right: 20px; z-index: 999; opacity: 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Background -->
+    <img src="bg_image.jpg" class="bg-image" />
+
+    <!-- Image 1 group -->
+    <img src="image1.jpg" class="image img1" />
+    <img src="image1.jpg" class="image img1" />
+    <img src="image1.jpg" class="image img1 third-instance" />
+
+    <!-- Image 2 group -->
+    <img src="image2.jpg" class="image img2" />
+    <img src="image2.jpg" class="image img2" />
+    <img src="image2.jpg" class="image img2 third-instance" />
+
+    <!-- Image 3 group -->
+    <img src="image3.jpg" class="image img3" />
+    <img src="image3.jpg" class="image img3" />
+    <img src="image3.jpg" class="image img3 third-instance" />
+
+    <!-- Logo -->
+    <img src="rj-high-resolution-logo-transparent.png" id="logo" />
+  </div>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    window.onload = () => {
+      const logo = document.getElementById("logo");
+
+      // Groups
+      const groups = [
+        document.querySelectorAll(".img1"),
+        document.querySelectorAll(".img2"),
+        document.querySelectorAll(".img3"),
+      ];
+
+      const STAGGER = 0.6;
+      const APPEAR = 2;
+      const GAP = 2.0;
+
+      // Master timeline (not infinite)
+      const master = gsap.timeline({
+        defaults: { ease: "power2.out" }
+      });
+
+      // -------------------------------
+      // Image 1 + Image 2 (reference style)
+      // -------------------------------
+      [0,1].forEach(idx => {
+        const group = groups[idx];
+        const tl = gsap.timeline();
+
+        group.forEach((img, i) => {
+          tl.fromTo(img,
+            { scale: 0.2, opacity: 0, filter: "blur(8px)" },
+            {
+              scale: 1,
+              opacity: i === 2 ? 1 : i === 0 ? 0.6 : 0.75,
+              filter: i === 2 ? "blur(0px) brightness(1)" : i === 0 ? "blur(5px) brightness(0.75)" : "blur(3px) brightness(0.85)",
+              duration: APPEAR
+            },
+            i * STAGGER
+          );
+        });
+
+        // Hold last instance
+        tl.to({}, { duration: 1.5 });
+        // Fade out
+        tl.to(group, { opacity: 0, duration: 1 }, ">-1");
+
+        master.add(tl, idx === 0 ? 0 : `+=${GAP}`);
+      });
+
+      // -------------------------------
+      // Image 3 (separate loop)
+      // -------------------------------
+      const img3Loop = gsap.timeline({ repeat: -1 });
+      const group3 = groups[2];
+
+      group3.forEach((img, i) => {
+        img3Loop.fromTo(img,
+          { scale: 0.2, opacity: 0, filter: "blur(8px)" },
+          {
+            scale: 1,
+            opacity: i === 2 ? 1 : 0.5,
+            filter: i === 2 ? "blur(0px)" : "blur(5px)",
+            duration: APPEAR
+          },
+          i * STAGGER
+        );
+      });
+      img3Loop.to({}, { duration: 0.5 });
+      img3Loop.to(group3, { opacity: 0, duration: 1 });
+
+      // -------------------------------
+      // Logo after main sequence
+      // -------------------------------
+      master.to(logo, {
+        opacity: 1,
+        xPercent: -50, yPercent: -50,
+        left: "50%", top: "50%",
+        bottom: "auto", right: "auto",
+        duration: 1.5,
+        ease: "power2.inOut"
+      }, `+=${GAP}`);
+
+      master.to(logo, { opacity: 0, duration: 0.5 });
+    };
+  </script>
+</body>
+</html>

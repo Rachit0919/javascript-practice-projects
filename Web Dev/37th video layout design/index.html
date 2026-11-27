@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design this Layout</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+        }
+
+        header {
+            top: 0;
+            position: sticky;
+        }
+
+        nav {
+            background-color: aqua;
+            height: 25px;
+            padding: 15px 55px 15px;
+        }
+
+        nav ol li {
+            display: inline;
+            list-style: none;
+            padding: 14px;
+        }
+
+        .first {
+            border: 15px;
+            border-color: solid red;
+        }
+
+        main {
+            background-color: black;
+            padding: 12px;
+        }
+
+        .container {
+            background-color: green;
+            margin: 12px 34px;
+            height: 533px;
+            text-align: center;
+            /*so that inner box will be in center*/
+            padding: 55px;
+        }
+
+        .box1 {
+            background-color: pink;
+            height: 70vh;
+            width: 45%;
+            display: inline-block;
+            margin: 0 12px;
+
+        }
+
+        .box2 {
+            background-color: blue;
+            height: 70vh;
+            width: 45%;
+            display: inline-block;
+            margin: 0 12px;
+        }
+
+        footer {
+            height: 100px;
+            background-color: bisque;
+        }
+
+        .textbox {
+            text-align: center;
+            padding: 34px;
+            margin: 41px 23vw;
+            border: 2px solid white;
+            color: white;
+            border-radius: 75px;
+
+        }
+
+        .orangebox {
+            height: 34px;
+            width: 34px;
+            background-color: orange;
+            position: fixed;
+            bottom: 14px;
+            right: 13px;
+            border-radius: 37px;
+
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ol>
+                <li>Home</li>
+                <li>Info</li>
+                <li>Services</li>
+                <li>Contact</li>
+            </ol>
+        </nav>
+    </header>
+    <main>
+        <div class="container">
+            <div class="box1"></div>
+            <div class="box2"></div>
+
+        </div>
+        <div class="textbox">
+            <p>
+                Welcome to Sigma Web Development Express
+            </p>
+        </div>
+        <div class="orangebox"></div>
+
+    </main>
+
+    <footer>
+
+
+    </footer>
+    <div class="first">
+
+    </div>
+    <div class="second"></div>
+
+</body>
+
+</html>

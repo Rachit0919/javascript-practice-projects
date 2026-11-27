@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colors</title>
+    <style>
+        /* https://codepen.io/web-dot-dev/pen/ZELGraM */
+
+        /* the order(priority) in which the styles have the specicity is below */
+        /* Inline Style > ID Selector > Class or Attribute Selector > Element Selector > Universal Selector */
+        /* It means universal selector styles can be overwriteen by element, class or id selector  */
+        h1 {
+            /* color:darkred; */
+            /* color: #0BEE0B; */
+            /* color: rgb(76, 125, 59); */
+            /* color: rgba(255, 22, 5, 0.175) */
+            color: hsl(130, 61%, 44%);
+            background-color: rgb(76, 125, 59);
+        }
+
+        /* As inline css has the highest order of specity but it can also be overwritten by 
+        using !important. Following is the example */
+        /* But we can not overwrite using id selector only(maybe) */
+        p{
+            background-color: aqua !important;
+        }
+        #1{
+            background-color: yellow !important;
+        }
+        .one{
+            background-color: red !important;
+        }
+
+
+        
+    </style>
+</head>
+
+<body>
+    <h1>Lets learn about colors</h1>
+    <p style="background-color: beige;" id="1" class="one">
+        Color can be represented in:
+        <ol>
+            <li>Color Keywords</li>
+            <li>Hex Color Code</li>
+            <li>RGB</li>
+            <li>RGBA</li>
+            <li>HSL</li>
+        </ol>
+    </p>
+</body>
+
+</html>

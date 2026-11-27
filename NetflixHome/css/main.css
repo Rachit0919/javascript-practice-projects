@@ -1,0 +1,184 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body{
+    /* margin: 2em; */
+}
+.background-video{
+    margin: 0;
+    
+    width: auto;
+    height: auto;
+}
+
+.hero{
+    position: absolute;
+    top: 15%;
+    
+    /* padding-left: .1em ; */
+}
+.baki-logo{
+    position: relative;
+
+    /* border: 1px solid red; */
+    margin-left: 0;
+    left: -2.5%;
+}
+.baki-description{
+    margin-left: 3.7em;
+    color: white;
+    -webkit-text-stroke: .1px black;
+    width: 35%;
+    font-family: Netflix Sans, Helvetica Neue, Segoe UI, Roboto, Ubuntu, sans-serif;
+    font-size: 1.4em;
+    /* font-weight: bold; */
+    
+}
+
+.wrapper{
+    position: relative;
+}
+ul{
+    list-style: none;
+}
+.logo img{
+    width: 7.8em;
+    height: auto;
+    margin-left: 40% ;
+    
+}
+
+.header{
+    display: flex;
+    /* height: 80%; */
+    align-items: center;
+    
+    position: absolute;
+    top: .1%;
+    width: 100%;
+    margin-top: .27%;
+    background: rgba(22, 18, 18, 0.173);
+    gap: 4.2em;
+    
+}
+section{
+    
+
+    /* position: relative; */
+    top: -15%;
+    bottom: 5%;
+    right: -10%;
+    
+    
+}
+
+.Nav2 a svg{
+    width: 1.8em;
+    fill: white;
+}
+
+.Nav2 a img{
+    width: 1.8em;
+}
+
+.header .Nav1 ul{
+    display: flex;
+    gap: 1em;
+    font-family: Netflix Sans, Helvetica Neue, Segoe UI, Roboto, Ubuntu, sans-serif;
+    
+}
+
+.header .Nav2 ul{
+    display: flex;
+    gap: 1.4em;
+    align-items: center;
+    font-family: Netflix Sans, Helvetica Neue, Segoe UI, Roboto, Ubuntu, sans-serif;
+    
+}
+.header .Nav2 ul  a img {
+    width: 2em;
+}
+.header .Nav2 ul li a .arrow {
+    width: 1.6em;
+}
+
+.header .Nav1 ul  li a , .header .Nav2 ul li a{
+    text-decoration: none;
+    color: white;
+    
+}
+
+.header .Nav2 {
+    position: absolute;
+    right: 28px;
+}
+
+.Movies{
+    position: absolute;
+    top: 70%;
+    margin-left: 2.9em;
+    
+    padding-top: 0px;
+    /* border: 1px solid red; */
+}
+
+.Movies h3{
+    color: white;
+    font-weight: bolder;
+    font-size: 1.6em;
+    margin: .5em;
+    margin-bottom: 2em;
+    font-family: Netflix Sans, Helvetica Neue, Segoe UI, Roboto, Ubuntu, sans-serif;
+}
+.movie-recomendation
+{
+    /* border: 1px solid red; */
+    /* box-sizing: border-box; */
+    padding: 9px;
+    
+    padding-top: 0;
+    
+}
+section img{
+    width: 16%;
+    /* height: 300px; */
+    
+    /* width: 100%; */
+    /* object-fit: cover; */
+    
+}
+.movie-recomendation img{
+    height: 17.8em;
+    width: 17.6em;
+    border-radius: .3em;
+}
+
+.Nav2 .svg{
+    fill: white;
+    stroke: white;
+}
+.Nav2 .svg-bell{
+    
+    
+}
+.arrow{
+    fill: white;
+    stroke: white;
+}
+
+.Nav2 ul li a .ansh{
+    border-radius: .25em;
+}
+.Nav2 ul li a .arrow{
+    fill: white;
+    stroke: white;
+}
+
+
+.Nav1 ul li a:hover{
+    color: rgb(91, 87, 87);
+}
+.Nav2 ul li a:hover{
+    color: rgb(91, 87, 87);
+}

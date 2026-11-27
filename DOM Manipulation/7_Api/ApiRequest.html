@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: #212121;">
+    <div class="card" style="background-color: white; height: 500px;width: 500px;">
+
+        <button class="get">Get</button>
+        <div class="user-info" style="margin-top: 20px;"></div>
+    </div>
+
+</body>
+<script>
+    //  const requestUrl = 'https://api.github.com/users/hiteshchoudhary'
+    // const xhr = new XMLHttpRequest();
+    // xhr.open('GET',requestUrl)
+    // xhr.onreadystatechange = function(){
+        
+    //     console.log(xhr.readyState);
+    //     if(xhr.readyState === 4){
+        //         const data = JSON.parse(this.responseText)
+        
+        //         console.log(data.followers);
+        //     }
+        // }
+        // xhr.send()
+        
+        
+     const requestUrl = 'https://api.github.com/users/hiteshchoudhary'
+
+     const xhr = new XMLHttpRequest;
+     
+     document.querySelector('.get').addEventListener('click',()=>{
+         xhr.open('GET', requestUrl)
+
+         xhr.onreadystatechange = function (){
+            if(xhr.readyState === 4  ){
+                const data = JSON.parse(this.responseText);
+
+                const pictureUrl = data.avatar_url;
+                const followers = data.followers;
+
+                const userInfoDiv = document.querySelector('.user-info');
+                userInfoDiv.innerHTML = '';
+                const img = document.createElement('img')
+                img.src = pictureUrl;
+                img.alt = "Github Image"
+                img.style.width = '100px';
+                img.style.height = '100px';
+                img.style.borderRadius = '50%';
+
+
+
+                const followersText = document.createElement('p')
+                followersText.textContent = `Followers: ${followers}`
+                followersText.style.color = '#2121221';
+
+                userInfoDiv.appendChild(img);
+                userInfoDiv.appendChild(followersText);
+
+    
+            }
+        }
+
+        xhr.send();
+     })
+
+</script>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>GSAP Images Animation</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      .container {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        display: block;
+      }
+
+      /* Background image */
+      .bg-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+      }
+
+      /* Base for all images */
+      .image {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        border: 0;
+        max-width: none;
+      }
+
+      /* the framed "third instance" */
+      .third-instance {
+        inset: 25px;
+        width: calc(100% - 50px);
+        height: calc(100% - 50px);
+        box-sizing: border-box;
+        border: 2px solid white;
+        z-index: 5;
+        will-change: opacity, filter;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Background -->
+      <img src="/bg_image.jpg" class="bg-image" id="bg" />
+
+      <!-- Image 1 -->
+      <img src="/image1.jpg" class="image img1" />
+      <img src="/image1.jpg" class="image img1" />
+      <img src="/image1.jpg" class="image img1 third-instance" />
+
+      <!-- Image 2 -->
+      <img src="/image2.jpg" class="image img2" />
+      <img src="/image2.jpg" class="image img2" />
+      <img src="/image2.jpg" class="image img2 third-instance" />
+
+      <!-- Image 3 -->
+      <img src="/image3.jpg" class="image img3" />
+      <img src="/image3.jpg" class="image img3" />
+      <img src="/image3.jpg" class="image img3 third-instance" />
+    </div>
+
+    <!-- Load GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+   <!-- Add your logo inside the container -->
+<img src="/rj-high-resolution-logo-transparent.png" id="logo" style="
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 100px;
+  height: 100px;
+  z-index: 10;
+  opacity: 0;
+">
+
+<script>
+window.onload = () => {
+  const images = document.querySelectorAll(".image");
+  const bg = document.getElementById("bg");
+  const logo = document.getElementById("logo");
+
+  // Split images into groups of 3
+  const groups = [];
+  for (let i = 0; i < images.length; i += 3) {
+    groups.push([images[i], images[i + 1], images[i + 2]]);
+  }
+
+  const master = gsap.timeline({
+    repeat: 0, // stop repeat for now so we can finish with logo
+    defaults: { ease: "power2.out" },
+  });
+
+  const STAGGER = 0.6;
+  const APPEAR = 2; 
+  const GROUP_GAP = 2.0; 
+
+  groups.forEach((group, idx) => {
+    const tl = gsap.timeline();
+
+    // Appear animations
+    group.forEach((img, i) => {
+      tl.fromTo(
+        img,
+        { scale: 0.2, opacity: 0, filter: "blur(8px)" },
+        {
+          scale: 1,
+          opacity: i === 2 ? 1 : i === 0 ? 0.6 : 0.75,
+          filter:
+            i === 2
+              ? "blur(0px) brightness(1)"
+              : i === 0
+              ? "blur(5px) brightness(0.75)"
+              : "blur(3px) brightness(0.85)",
+          duration: APPEAR,
+        },
+        i * STAGGER
+      );
+    });
+
+    // Cross-fade previous group
+    const prevGroup = groups[(idx - 1 + groups.length) % groups.length];
+    const fadeDur = STAGGER + APPEAR; 
+    tl.set(group, { zIndex: 2 }, 0);
+    tl.set(prevGroup, { zIndex: 1 }, 0);
+
+    tl.to(prevGroup[2], { opacity: 0, duration: fadeDur, ease: "power2.inOut" }, 0);
+
+    // If last group, ensure bg is visible
+    if (idx === groups.length - 1) {
+      tl.to(bg, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, "+=0.5");
+    }
+
+    master.add(tl, idx === 0 ? 0 : `+=${GROUP_GAP}`);
+  });
+
+  // --- Logo animation timeline ---
+  const logoTimeline = gsap.timeline();
+  logoTimeline.to(logo, {
+    opacity: 1,
+    duration: 0.3,
+  });
+  logoTimeline.to(logo, {
+    bottom: "50%",
+    right: "50%",
+    x: "50%",
+    y: "50%",
+    duration: 1.5,
+    ease: "power2.out",
+  });
+
+  // Add logoTimeline after master timeline finishes
+  master.add(logoTimeline, "+=0");
+};
+</script>
+
+  </body>
+</html>

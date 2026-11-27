@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Shadows and Outlines</title>
+    <style>
+        .box{
+            border: 2px solid black;
+            box-shadow:  2px 2px 3px rgb(122, 232, 122) ;  /*This will create shadow of the element
+            or container*/
+        }
+        .anotherbox {
+            text-shadow: 9px 5px 2px #ca70ca;
+            margin: 3px;
+            padding: 3px;
+            border: 2px  solid blue;
+            outline: 2px solid rgb(195, 182, 41); /*outline always
+            follow border and its properties, we cannot change its 
+            width*/
+        }
+    </style>
+</head>
+<body>
+    <div class="box">I'm a div</div>
+    <div class="anotherbox">
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias fuga recusandae fugiat qui cumque vitae maiores iste tempora suscipit ipsum, veritatis nihil labore rerum nesciunt? Officia sit harum, culpa rerum necessitatibus fugit tenetur deleniti?</p>
+    </div>
+    
+</body>
+</html>
